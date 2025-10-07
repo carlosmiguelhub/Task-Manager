@@ -1,0 +1,70 @@
+/* ProfilePage.css */
+
+/* General page padding and background */
+.container-fluid {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* Profile Card */
+.profile-card {
+  background: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 20px;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Image */
+.profile-card img {
+  border: 4px solid #ffffff;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+.profile-card .btn {
+  margin: 5px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.profile-card .btn-success:hover {
+  background-color: #28a745cc;
+  transform: scale(1.05);
+}
+
+.profile-card .btn-danger:hover {
+  background-color: #dc3545cc;
+  transform: scale(1.05);
+}
+
+/* Main Content Card */
+.main-content {
+  background: #ffffff;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.main-content h4 {
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.main-content p {
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .profile-card {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .main-content {
+    margin-top: 0;
+  }
+}
