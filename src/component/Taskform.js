@@ -18,15 +18,19 @@ const breakdownTaskWithAI = async (taskTitle) => {
 const TaskForm = ({ addTask }) => {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
+  const [priority, setPriority] = useState("Medium");
+  const [dueDate, setDueDate] = useState("");
   const [subTasks, setSubTasks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!title.trim()) return;
-    addTask({ title, desc, completed: false });
+    addTask({ title, desc, priority, dueDate, completed: false });
     setTitle("");
     setDesc("");
+    setPriority("Medium");
+    setDueDate("");
     setSubTasks([]);
   };
 
@@ -39,7 +43,7 @@ const TaskForm = ({ addTask }) => {
   };
 
   const addSubTask = (subTaskTitle) => {
-    addTask({ title: subTaskTitle, desc: `Sub-task of: ${title}`, completed: false });
+    addTask({ title: subTaskTitle, desc: `Sub-task of: ${title}`, completed: false, priority: 'Medium', dueDate: '' });
     setSubTasks(subTasks.filter(st => st !== subTaskTitle));
   };
 
@@ -66,6 +70,25 @@ const TaskForm = ({ addTask }) => {
           onChange={(e) => setDesc(e.target.value)}
         />
       </Form.Group>
+
+      <Row className="mb-3">
+        <Col md={6}>
+          <Form.Group>
+            <Form.Label>Priority</Form.Label>
+            <Form.Select value={priority} onChange={(e) => setPriority(e.target.value)}>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </Form.Select>
+          </Form.Group>
+        </Col>
+        <Col md={6}>
+          <Form.Group>
+            <Form.Label>Due Date</Form.Label>
+            <Form.Control type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+          </Form.Group>
+        </Col>
+      </Row>
 
       <Row>
         <Col>

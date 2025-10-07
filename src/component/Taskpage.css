@@ -5,3 +5,15 @@
 button {
   border-radius: 10px !important;
 }
+
+.task-card.priority-high {
+  border-left: 5px solid #dc3545; /* Red */
+}
+
+.task-card.priority-medium {
+  border-left: 5px solid #ffc107; /* Yellow */
+}
+
+.task-card.priority-low {
+  border-left: 5px solid #198754; /* Green */
+}

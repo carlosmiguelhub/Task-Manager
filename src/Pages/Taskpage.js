@@ -76,8 +76,8 @@ const TaskPage = () => {
             <h4 className="mb-3 text-success">Task List</h4>
             <TaskList
               tasks={tasks}
-              updateTask={updateTask}
-              deleteTask={deleteTask}
+              onComplete={(taskId) => updateTask(taskId, { completed: true })}
+              onDelete={deleteTask}
             />
           </Col>
         </Row>
