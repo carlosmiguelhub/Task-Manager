@@ -3,8 +3,10 @@ import './App.css';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Loginpage from "./Pages/Loginpage";
 import Registerpage from "./Pages/Registerpage";
-import Dashboard from './Pages/Dashboard';
+import TaskPage from './Pages/Taskpage'; // Renamed for clarity
 import ProfilePage from "./Pages/Profilepage";
+import AnalyticsPage from "./Pages/AnalyticsPage";
+import Dashboard from "./Pages/Dashboard";
 
 function App() {
   return (
@@ -13,8 +15,10 @@ function App() {
         <Routes>
         <Route path="/" element={<Loginpage />} />
         <Route path="/register" element={<Registerpage />} />
-        <Route path='/dashboard' element={<Dashboard />} />
-        <Route path="/Profilepage" element={<ProfilePage />} />
+        <Route path='/tasks' element={<TaskPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/analytics" element={<AnalyticsPage />} />
         </Routes>
         </Router>
     </div>
