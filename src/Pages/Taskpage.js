@@ -1,24 +1,66 @@
-import React, { useState } from "react";
-import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import React, { useState, useEffect } from "react";
+import { Container, Row, Col, Card } from "react-bootstrap";
 import TaskForm from "../component/Taskform";
 import TaskList from "../component/Tasklist";
+import { auth, db } from "../firebase";
+import {
+  collection,
+  addDoc,
+  getDocs,
+  updateDoc,
+  deleteDoc,
+  doc,
+  query,
+  where,
+} from "firebase/firestore";
 import '../component/Taskpage.css';
 
 const TaskPage = () => {
   const [tasks, setTasks] = useState([]);
+  const [user, setUser] = useState(null);
 
-  // Create task
-  const addTask = (task) => {
-    setTasks([...tasks, { id: Date.now(), ...task }]);
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+      if (user) {
+        setUser(user);
+        fetchTasks(user.uid);
+      } else {
+        setUser(null);
+        setTasks([]);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const fetchTasks = async (uid) => {
+    const q = query(collection(db, "tasks"), where("uid", "==", uid));
+    const querySnapshot = await getDocs(q);
+    const tasksData = querySnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+    setTasks(tasksData);
   };
 
-  // Update task
-  const updateTask = (id, updatedTask) => {
-    setTasks(tasks.map((task) => (task.id === id ? updatedTask : task)));
+  const addTask = async (task) => {
+    if (user) {
+      const docRef = await addDoc(collection(db, "tasks"), {
+        ...task,
+        uid: user.uid,
+      });
+      setTasks([...tasks, { id: docRef.id, ...task, uid: user.uid }]);
+    }
   };
 
-  // Delete task
-  const deleteTask = (id) => {
+  const updateTask = async (id, updatedTask) => {
+    const taskDoc = doc(db, "tasks", id);
+    await updateDoc(taskDoc, updatedTask);
+    setTasks(tasks.map((task) => (task.id === id ? { ...task, ...updatedTask } : task)));
+  };
+
+  const deleteTask = async (id) => {
+    const taskDoc = doc(db, "tasks", id);
+    await deleteDoc(taskDoc);
     setTasks(tasks.filter((task) => task.id !== id));
   };
 
@@ -32,7 +74,11 @@ const TaskPage = () => {
           </Col>
           <Col md={8}>
             <h4 className="mb-3 text-success">Task List</h4>
-            <TaskList tasks={tasks} updateTask={updateTask} deleteTask={deleteTask} />
+            <TaskList
+              tasks={tasks}
+              updateTask={updateTask}
+              deleteTask={deleteTask}
+            />
           </Col>
         </Row>
       </Card>
