@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Form, Button } from "react-bootstrap";
+import { Form, Button, Col, Row } from "react-bootstrap";
 
 const TaskForm = ({ addTask }) => {
   const [title, setTitle] = useState("");
@@ -11,6 +11,11 @@ const TaskForm = ({ addTask }) => {
     addTask({ title, desc, completed: false });
     setTitle("");
     setDesc("");
+  };
+
+  const handleBreakdown = () => {
+    // Placeholder for AI breakdown logic
+    console.log("AI breakdown requested for task:", title);
   };
 
   return (
@@ -37,9 +42,18 @@ const TaskForm = ({ addTask }) => {
         />
       </Form.Group>
 
-      <Button type="submit" variant="primary" className="w-100">
-        Add Task
-      </Button>
+      <Row>
+        <Col>
+          <Button type="submit" variant="primary" className="w-100">
+            Add Task
+          </Button>
+        </Col>
+        <Col>
+          <Button variant="outline-secondary" className="w-100" onClick={handleBreakdown}>
+            Breakdown with AI
+          </Button>
+        </Col>
+      </Row>
     </Form>
   );
 };
