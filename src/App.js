@@ -3,24 +3,39 @@ import './App.css';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Loginpage from "./Pages/Loginpage";
 import Registerpage from "./Pages/Registerpage";
-import TaskPage from './Pages/Taskpage'; // Renamed for clarity
+import TaskPage from './Pages/Taskpage';
 import ProfilePage from "./Pages/Profilepage";
 import AnalyticsPage from "./Pages/AnalyticsPage";
 import Dashboard from "./Pages/Dashboard";
+import MainLayout from './component/MainLayout';
+import LandingPage from './Pages/LandingPage';
 
 function App() {
   return (
     <div className="App">
-        <Router >
+      <Router>
         <Routes>
-        <Route path="/" element={<Loginpage />} />
-        <Route path="/register" element={<Registerpage />} />
-        <Route path='/tasks' element={<TaskPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/analytics" element={<AnalyticsPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<Loginpage />} />
+          <Route path="/register" element={<Registerpage />} />
+          <Route
+            path="/dashboard"
+            element={<MainLayout><Dashboard /></MainLayout>}
+          />
+          <Route
+            path="/tasks"
+            element={<MainLayout><TaskPage /></MainLayout>}
+          />
+          <Route
+            path="/profile"
+            element={<MainLayout><ProfilePage /></MainLayout>}
+          />
+          <Route
+            path="/analytics"
+            element={<MainLayout><AnalyticsPage /></MainLayout>}
+          />
         </Routes>
-        </Router>
+      </Router>
     </div>
   );
 }

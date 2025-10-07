@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, Card } from "react-bootstrap";
 import TaskForm from "../component/Taskform";
 import TaskList from "../component/Tasklist";
-import TopNavbar from "../component/Navbar";
 import { auth, db } from "../firebase";
 import {
   collection,
@@ -74,7 +73,6 @@ const TaskPage = () => {
 
   return (
     <div>
-      <TopNavbar />
       <Container className="mt-5">
         <h2 className="mb-4 text-center text-primary">Task Management</h2>
         <Card className="shadow-sm p-4">

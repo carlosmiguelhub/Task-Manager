@@ -6,15 +6,12 @@ import { collection, getDocs, query, where } from "firebase/firestore";
 
 const AnalyticsPage = () => {
   const [tasks, setTasks] = useState([]);
-  const [user, setUser] = useState(null);
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
-        setUser(user);
         fetchTasks(user.uid);
       } else {
-        setUser(null);
         setTasks([]);
       }
     });

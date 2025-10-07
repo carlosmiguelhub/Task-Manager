@@ -19,13 +19,13 @@ const NavigationBar = () => {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ms-auto align-items-center">
             
-            <Nav.Link as={Link} to="/Dashboard" className="nav-item-custom">
+            <Nav.Link as={Link} to="/dashboard" className="nav-item-custom">
               Dashboard
             </Nav.Link>
-            <Nav.Link as={Link} to="/task" className="nav-item-custom">
-              Task
+            <Nav.Link as={Link} to="/tasks" className="nav-item-custom">
+              Tasks
             </Nav.Link>
-            <Nav.Link as={Link} to="/Profilepage" className="icon-only-link position-relative d-flex align-items-center">
+            <Nav.Link as={Link} to="/profile" className="icon-only-link position-relative d-flex align-items-center">
              <i className="bi bi-person-square fs-3 ms-5"></i>
              <span className="link-text ms-2">Profile</span>
               
