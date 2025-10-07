@@ -73,8 +73,7 @@ const TaskPage = () => {
 
   return (
     <div>
-      <Container className="mt-5">
-        <h2 className="mb-4 text-center text-primary">Task Management</h2>
+      <Container fluid className="mt-5 px-5">
         <Card className="shadow-sm p-4">
           <Row>
             <Col md={4}>

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Container, Row, Col, Navbar, Nav } from 'react-bootstrap';
-import '../App.css';
+import './LandingPage.css'; // Import the new stylesheet
 import taskManagerImage from '../assets/Taskimage.png';
+import Footer from '../component/Footer';
 
 export default function LandingPage() {
   return (
@@ -26,7 +27,7 @@ export default function LandingPage() {
       </Navbar>
 
       {/* Hero Section */}
-      <div id="home" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '56px' }}>
+      <div id="home" className="hero-section">
         <Container>
           <Row className="align-items-center">
             <Col md={6} className="text-center text-md-start">
@@ -46,7 +47,7 @@ export default function LandingPage() {
       </div>
 
       {/* "What is Task Master" Section */}
-      <div id="about" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', background: '#f8f9fa' }}>
+      <div id="about" className="about-section">
         <Container>
           <Row className="align-items-center">
             <Col md={6} className="text-center">
@@ -67,6 +68,7 @@ export default function LandingPage() {
           </Row>
         </Container>
       </div>
+      <Footer />
     </div>
   );
 }

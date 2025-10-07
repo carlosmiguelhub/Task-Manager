@@ -1,20 +1,18 @@
 import React from 'react';
-import { Col, Row } from 'react-bootstrap';
+import { Container, Row, Col } from 'react-bootstrap';
 import TopNavbar from './Navbar';
-import Sidebar from './Sidebar';
 
 const MainLayout = ({ children }) => {
   return (
     <div>
       <TopNavbar />
-      <Row>
-        <Col md={3} lg={2} className="d-none d-md-block">
-          <Sidebar />
-        </Col>
-        <Col md={9} lg={10}>
-          {children}
-        </Col>
-      </Row>
+      <Container fluid className="main-container">
+        <Row>
+          <Col md={12}>
+            {children}
+          </Col>
+        </Row>
+      </Container>
     </div>
   );
 };

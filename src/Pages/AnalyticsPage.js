@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import AnalyticsDashboard from "../component/AnalyticsDashboard";
+import TaskStats from "../component/TaskStats";
 import { auth, db } from "../firebase";
 import { collection, getDocs, query, where } from "firebase/firestore";
 
@@ -31,9 +32,11 @@ const AnalyticsPage = () => {
   return (
     <Container className="mt-5">
       <Row>
-        <Col>
-          <h2 className="mb-4 text-center text-primary">Task Analytics</h2>
+        <Col md={9}>
           <AnalyticsDashboard tasks={tasks} />
+        </Col>
+        <Col md={3}>
+          <TaskStats tasks={tasks} />
         </Col>
       </Row>
     </Container>

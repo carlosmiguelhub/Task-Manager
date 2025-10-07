@@ -1,5 +1,6 @@
 // src/Pages/Registerpage.js
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Form, Button } from "react-bootstrap";
 import "../App.css";
 import Taskimage from "../assets/Taskimage.png";
@@ -14,6 +15,7 @@ export default function Registerpage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -38,8 +40,7 @@ export default function Registerpage() {
         createdAt: new Date(),
       });
 
-      alert("Registration successful!");
-    } catch (error) {
+      alert("Registration successful!");    } catch (error) {
       alert(error.message);
     }
   };
@@ -119,7 +120,7 @@ export default function Registerpage() {
               </Button>
 
               <div className="text-center mt-3">
-                <a href="/" className="text-decoration-none">
+                <a href="/login" className="text-decoration-none">
                   Already have an account? <strong>Login</strong>
                 </a>
               </div>

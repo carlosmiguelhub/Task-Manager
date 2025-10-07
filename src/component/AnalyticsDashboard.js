@@ -55,7 +55,7 @@ const AnalyticsDashboard = ({ tasks }) => {
       <Col md={6}>
         <Card className="shadow-sm">
           <Card.Body>
-            <Card.Title>Tasks by Priority</Card.Title>
+            <Card.Title>Priority Level</Card.Title>
             <Pie data={priorityData} />
           </Card.Body>
         </Card>
