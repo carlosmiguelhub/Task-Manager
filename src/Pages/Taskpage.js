@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Container, Row, Col, Card } from "react-bootstrap";
-import TaskForm from "../component/Taskform";
-import TaskList from "../component/Tasklist";
+import { Container, Row, Col } from "react-bootstrap";
+import TaskCreation from "../component/TaskCreation";
+import TaskListContainer from "../component/TaskListContainer";
 import { auth, db } from "../firebase";
 import {
   collection,
@@ -13,10 +13,11 @@ import {
   doc,
   query,
   where,
+  serverTimestamp,
 } from "firebase/firestore";
 import "../component/Taskpage.css";
 
-const TaskPage = () => {
+const TaskPage = ({ onTaskCreated }) => {
   const [tasks, setTasks] = useState([]);
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
@@ -52,44 +53,67 @@ const TaskPage = () => {
         uid: user.uid,
       });
       setTasks([...tasks, { id: docRef.id, ...task, uid: user.uid }]);
+
+      // Add a corresponding activity to the 'activities' collection
+      await addDoc(collection(db, "activities"), {
+        uid: user.uid,
+        activityType: "TASK_CREATED",
+        message: `You created a new task: \"${task.title}\" `,
+        timestamp: serverTimestamp(),
+      });
+
+      if (onTaskCreated) {
+        onTaskCreated();
+      }
     }
   };
 
-  const updateTask = async (id, updatedTask) => {
-    const taskDoc = doc(db, "tasks", id);
-    await updateDoc(taskDoc, updatedTask);
+  const updateTask = async (taskToComplete) => {
+    const taskDoc = doc(db, "tasks", taskToComplete.id);
+    await updateDoc(taskDoc, { completed: true });
+
+    await addDoc(collection(db, "activities"), {
+        uid: user.uid,
+        activityType: "TASK_COMPLETED",
+        message: `You completed a task: \"${taskToComplete.title}\" `,
+        timestamp: serverTimestamp(),
+    });
+
     setTasks(
       tasks.map((task) =>
-        task.id === id ? { ...task, ...updatedTask } : task
+        task.id === taskToComplete.id ? { ...task, completed: true } : task
       )
     );
   };
 
-  const deleteTask = async (id) => {
-    const taskDoc = doc(db, "tasks", id);
+  const deleteTask = async (taskToDelete) => {
+    const taskDoc = doc(db, "tasks", taskToDelete.id);
     await deleteDoc(taskDoc);
-    setTasks(tasks.filter((task) => task.id !== id));
+    setTasks(tasks.filter((task) => task.id !== taskToDelete.id));
+
+    await addDoc(collection(db, "activities"), {
+        uid: user.uid,
+        activityType: "TASK_DELETED",
+        message: `You deleted a task: \"${taskToDelete.title}\" `,
+        timestamp: serverTimestamp(),
+    });
   };
 
   return (
     <div>
-      <Container fluid className="mt-5 px-5">
-        <Card className="shadow-sm p-4">
-          <Row>
-            <Col md={4}>
-              <h4 className="mb-3 text-primary">Add New Task</h4>
-              <TaskForm addTask={addTask} />
-            </Col>
-            <Col md={8}>
-              <h4 className="mb-3 text-success">Task List</h4>
-              <TaskList
-                tasks={tasks}
-                onComplete={(taskId) => updateTask(taskId, { completed: true })}
-                onDelete={deleteTask}
-              />
-            </Col>
-          </Row>
-        </Card>
+      <Container fluid className="mt-3 px-2">
+        <Row>
+          <Col md={4}>
+            <TaskCreation addTask={addTask} />
+          </Col>
+          <Col md={8}>
+            <TaskListContainer
+              tasks={tasks}
+              onComplete={updateTask}
+              onDelete={deleteTask}
+            />
+          </Col>
+        </Row>
       </Container>
     </div>
   );

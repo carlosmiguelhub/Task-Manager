@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Container, Card, Button, Row, Col } from "react-bootstrap";
 import { getAuth } from "firebase/auth";
-import { doc, getDoc, getFirestore } from "firebase/firestore";
+import { doc, getDoc, getFirestore, collection, query, where, orderBy, limit, getDocs } from "firebase/firestore";
 import { Link } from "react-router-dom";
 import "../component/Profilepage.css";
 
@@ -9,14 +9,16 @@ const ProfilePage = () => {
   const auth = getAuth();
   const db = getFirestore();
   const [userData, setUserData] = useState(null);
+  const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchUserData = async () => {
+    const fetchUserDataAndActivities = async () => {
       const user = auth.currentUser;
       if (user) {
         try {
+          // Fetch user data
           const docRef = doc(db, "users", user.uid);
           const docSnap = await getDoc(docRef);
           if (docSnap.exists()) {
@@ -24,9 +26,21 @@ const ProfilePage = () => {
           } else {
             setError("No profile data found for the current user.");
           }
+
+          // Fetch user activities
+          const activitiesQuery = query(
+            collection(db, "activities"),
+            where("uid", "==", user.uid),
+            orderBy("timestamp", "desc"),
+            limit(10)
+          );
+          const activitiesSnapshot = await getDocs(activitiesQuery);
+          const activitiesData = activitiesSnapshot.docs.map((doc) => doc.data());
+          setActivities(activitiesData);
+
         } catch (err) {
-          console.error("Error fetching user data:", err);
-          setError("Failed to load profile data.");
+          console.error("Error fetching data:", err);
+          setError(err.message); // Set the specific error message from Firebase
         } finally {
           setLoading(false);
         }
@@ -37,7 +51,7 @@ const ProfilePage = () => {
     };
 
     const unsubscribe = auth.onAuthStateChanged((user) => {
-      fetchUserData();
+      fetchUserDataAndActivities();
     });
 
     return () => unsubscribe();
@@ -55,7 +69,8 @@ const ProfilePage = () => {
     return (
       <div className="d-flex justify-content-center align-items-center vh-100 text-center">
         <div>
-          <h4>{error}</h4>
+          <h4>An error occurred:</h4>
+          <p>{error}</p> 
           {!auth.currentUser && (
             <Link to="/">
               <Button variant="primary" className="mt-3">Go to Login</Button>
@@ -67,11 +82,11 @@ const ProfilePage = () => {
   }
 
   return (
-    <Container fluid className="mt-5">
+    <Container fluid className="mt-3">
       <Row>
-        <Col md={4}>
-          <Card className="shadow rounded-4 border-0 p-0 profile-card text-center">
-            <div className="text-center" style={{ padding: "2rem" }}>
+        <Col md={3}>
+          <Card className="shadow rounded-2 border-0 profile-card text-center">
+            <div className="text-center" style={{ padding: "1.5rem" }}>
               <img
                 src={
                   userData.photoURL ||
@@ -116,11 +131,26 @@ const ProfilePage = () => {
             </div>
           </Card>
         </Col>
-        <Col md={8}>
-          <Card className="shadow rounded-4 border-0 p-4">
+        <Col md={9}>
+          <Card className="shadow rounded-2 border-0 p-4">
             <h5 className="mb-3">Recent Activities</h5>
-            {/* Add your recent activities content here */}
-            <p>No recent activities to show.</p>
+            {activities.length > 0 ? (
+              <div className="activities-list">
+                <ul className="list-group list-group-flush">
+                  {activities.map((activity, index) => (
+                    <li key={index} className="list-group-item">
+                      {activity.message}
+                      <br />
+                      <small className="text-muted">
+                        {new Date(activity.timestamp?.seconds * 1000).toLocaleString()}
+                      </small>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <p>No recent activities to show.</p>
+            )}
           </Card>
         </Col>
       </Row>

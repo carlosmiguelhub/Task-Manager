@@ -32,11 +32,11 @@ const TaskCard = ({ task, onComplete, onDelete }) => {
         </div>
         <div className="mt-3 d-flex justify-content-end">
           {!task.completed && (
-            <Button variant="outline-success" size="sm" className="me-2" onClick={() => onComplete(task.id)}>
+            <Button variant="outline-success" size="sm" className="me-2" onClick={() => onComplete(task)}>
               Complete
             </Button>
           )}
-          <Button variant="outline-danger" size="sm" onClick={() => onDelete(task.id)}>
+          <Button variant="outline-danger" size="sm" onClick={() => onDelete(task)}>
             Delete
           </Button>
         </div>

@@ -16,7 +16,7 @@ const TaskList = ({ tasks, onComplete, onDelete }) => {
 
   return (
     <div>
-      <Row className="mb-3">
+      <Row className="mb-4">
         <Col md={6}>
           <InputGroup>
             <Form.Control
@@ -44,18 +44,20 @@ const TaskList = ({ tasks, onComplete, onDelete }) => {
         </Col>
       </Row>
 
-      {filteredTasks.length === 0 ? (
-        <p className="text-muted">No tasks match your filters. Try something else!</p>
-      ) : (
-        filteredTasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            task={task}
-            onComplete={onComplete}
-            onDelete={onDelete}
-          />
-        ))
-      )}
+      <div className="task-list-scroll">
+        {filteredTasks.length === 0 ? (
+          <p className="text-muted">No tasks match your filters. Try something else!</p>
+        ) : (
+          filteredTasks.map((task) => (
+            <TaskCard 
+              key={task.id}
+              task={task}
+              onComplete={onComplete}
+              onDelete={onDelete}
+            />
+          ))
+        )}
+      </div>
     </div>
   );
 };

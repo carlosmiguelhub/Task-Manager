@@ -1,9 +1,10 @@
 import React from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { Bell, BellFill } from "react-bootstrap-icons";
 import "./Navbar.css"; // for custom styles
 
-const NavigationBar = () => {
+const NavigationBar = ({ hasNotification }) => {
   return (
     <Navbar
       expand="lg"
@@ -28,7 +29,10 @@ const NavigationBar = () => {
             <Nav.Link as={Link} to="/profile" className="icon-only-link position-relative d-flex align-items-center">
              <i className="bi bi-person-square fs-3 ms-5"></i>
              <span className="link-text ms-2">Profile</span>
-              
+            </Nav.Link>
+            <Nav.Link as={Link} to="/notifications" className="icon-only-link">
+              {hasNotification ? <BellFill size={20} /> : <Bell size={20} />}
+              <span className="link-text">Notifications</span>
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>
