@@ -1,0 +1,115 @@
+/* Color Palette (consistent with Landingpage.css)
+   --white: #ffffff
+   --primary: #5b6ef5
+   --accent: #38e1b0
+   --text-dark: #222831
+   --text-light: #666
+   --bg-light: #f9fafc
+*/
+
+.about-section {
+  background: var(--bg-light);
+  padding: 10rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: max-content;
+ 
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  max-width: 1200px;
+  flex-wrap: wrap;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.03);
+}
+
+.about-content {
+  flex: 1;
+  min-width: 320px;
+}
+
+.about-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: var(--primary);
+}
+
+.about-description {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.advantages-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2.5rem;
+}
+
+.advantages-list li {
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.advantages-list li span {
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+.learn-more-btn {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 40px;
+  padding: 0.9rem 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(91, 110, 245, 0.3);
+}
+
+.learn-more-btn:hover {
+  background: var(--accent);
+  box-shadow: 0 10px 25px rgba(56, 225, 176, 0.3);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-title {
+    font-size: 2rem;
+  }
+
+  .advantages-list li {
+    justify-content: center;
+  }
+}
