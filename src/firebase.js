@@ -1,5 +1,4 @@
 // Import the functions you need from the SDKs you need
-import { getAnalytics } from "firebase/analytics";
 import { initializeApp } from "firebase/app";   // ✅ Import Firebase core
 import { getAuth } from "firebase/auth";        // ✅ Import Authentication
 import { getFirestore } from "firebase/firestore"; // ✅ Import Firestore Database
@@ -21,7 +20,6 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);

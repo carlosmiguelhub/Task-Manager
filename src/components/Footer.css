@@ -1,0 +1,79 @@
+/* Color palette
+   --bg-dark1: #1e1f2e
+   --bg-dark2: #2a3145
+   --primary: #5b6ef5
+   --accent: #38e1b0
+   --text-light: #f1f1f1
+*/
+
+.footer {
+  background: linear-gradient(135deg, #1e1f2e, #2a3145);
+  color: var(--text-light);
+  padding: 0.8rem 2rem; /* compact height */
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* LEFT SIDE: Social Icons */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.footer-social a {
+  color: #d6d6d6;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  text-shadow: 0 0 8px rgba(56, 225, 176, 0.5);
+}
+
+/* CENTER TEXT */
+.footer-center p {
+  font-size: 0.95rem;
+  color: #cfcfcf;
+  text-align: center;
+  margin: 0;
+}
+
+/* RIGHT SIDE: Name */
+.footer-right p {
+  font-size: 0.95rem;
+  color: #cfcfcf;
+  margin: 0;
+  text-align: right;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.6rem;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+
+  .footer-right p {
+    text-align: center;
+  }
+}
