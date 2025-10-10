@@ -4,9 +4,15 @@ import aboutImage from '../assets/Taskimage.png';
 import './AboutPage.css';
 import './ContactPage.css';
 import Footer from '../components/Footer'; // Import the Footer component
+import Navbar from '../components/Navbar'
+import { Link } from "react-router-dom";
+
+
 
 const LandingPage = () => {
   return (
+  <>
+   <Navbar />
     <div className="main-container">
      <section className="landing-page" id="/">
       <div className="landing-container">
@@ -18,12 +24,14 @@ const LandingPage = () => {
             Organize, prioritize, and accomplish more with your smart task manager.  
             Stay focused and boost productivity with ease.
           </p>
-          <button className="get-started-btn">Get Started</button>
+         <Link to = "/login"> <button className="get-started-btn">Get Started <a href="#login"></a> </button>
+         </Link>
         </div>
         <div className="image-section">
           <img src={aboutImage} alt="Task management" className="task-image" />
         </div>
       </div>
+     
     </section>
 
       <section className="about-section" id="about">
@@ -85,6 +93,7 @@ const LandingPage = () => {
       </section>
       <Footer />
     </div>
+    </>
   );
 };
 
