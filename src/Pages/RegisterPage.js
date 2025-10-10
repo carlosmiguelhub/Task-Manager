@@ -4,6 +4,10 @@ import { doc, setDoc, getDocs, collection, query, where } from "firebase/firesto
 import { auth, db } from "../firebase";
 import "./Auth.css";
 import logo from "../assets/Taskimage.png";
+import { useNavigate, Link } from "react-router-dom";
+
+
+
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -15,6 +19,8 @@ const Register = () => {
   });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const navigate = useNavigate(); // ✅ Initialize navigate
+
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -82,8 +88,8 @@ const Register = () => {
             <button type="submit">Register</button>
           </form>
           <p className="redirect-text">
-            Already have an account? <a href="/#LoginPage">Login</a>
-          </p>
+  Already have an account? <Link to="/login">Login</Link>
+</p>
         </div>
 
         <div className="auth-right">

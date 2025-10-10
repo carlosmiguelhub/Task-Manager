@@ -13,10 +13,10 @@ import {
 import { db } from "../firebase";
 import "../Pages/Boardview.css";
 import TaskModal from "../components/TaskModal";
-import { BarChart2 } from "lucide-react"; // ✅ alytics icon
+import { BarChart2 } from "lucide-react";
 
 const BoardView = () => {
-  const { id } = useParams(); // board ID from URL
+  const { id } = useParams();
   const navigate = useNavigate();
   const [tasks, setTasks] = useState([]);
   const [taskData, setTaskData] = useState({
@@ -31,6 +31,16 @@ const BoardView = () => {
   const [statusFilter, setStatusFilter] = useState("All");
   const [priorityFilter, setPriorityFilter] = useState("All");
   const [sortOption, setSortOption] = useState("Newest");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // ✅ Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (!e.target.closest(".header-dropdown")) setMenuOpen(false);
+    };
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, []);
 
   // ✅ Fetch real-time updates
   useEffect(() => {
@@ -42,7 +52,6 @@ const BoardView = () => {
       }));
       setTasks(tasksData);
     });
-
     return () => unsubscribe();
   }, [id]);
 
@@ -79,19 +88,10 @@ const BoardView = () => {
     <div className="boardview-container">
       {/* ===== Header ===== */}
       <div className="boardview-header">
-        <div>
+        <div className="header-info">
           <h2>Board Tasks</h2>
           <p>Manage all your tasks for this board in real-time.</p>
         </div>
-
-        {/* ✅ Analytics Button */}
-        <button
-          className="analytics-btn"
-          onClick={() => navigate("/dashboard-analytics")}
-        >
-          <BarChart2 size={18} />
-          <span>Analytics</span>
-        </button>
       </div>
 
       {/* ===== Add Task Form ===== */}
@@ -127,7 +127,7 @@ const BoardView = () => {
         <button type="submit">+ Add Task</button>
       </form>
 
-      {/* ===== Filter + Search Bar ===== */}
+      {/* ===== Filter + Search Bar + Menu ===== */}
       <div className="filter-bar">
         <input
           type="text"
@@ -136,30 +136,21 @@ const BoardView = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
         />
 
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-        >
+        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option>All</option>
           <option>Pending</option>
           <option>In Progress</option>
           <option>Done</option>
         </select>
 
-        <select
-          value={priorityFilter}
-          onChange={(e) => setPriorityFilter(e.target.value)}
-        >
+        <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}>
           <option>All</option>
           <option>Low</option>
           <option>Normal</option>
           <option>High</option>
         </select>
 
-        <select
-          value={sortOption}
-          onChange={(e) => setSortOption(e.target.value)}
-        >
+        <select value={sortOption} onChange={(e) => setSortOption(e.target.value)}>
           <option>Newest</option>
           <option>Oldest</option>
           <option>Due Date ↑</option>
@@ -169,6 +160,27 @@ const BoardView = () => {
           <option>Title A–Z</option>
           <option>Title Z–A</option>
         </select>
+
+        {/* ✅ Dropdown moved beside filter bar */}
+        <div className="header-dropdown">
+          <button
+            className="dropdown-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            ☰ Menu
+          </button>
+          {menuOpen && (
+            <div className="dropdown-content">
+              <button onClick={() => navigate("/dashboard")}>
+                ➕ Create New Board
+              </button>
+              <button onClick={() => navigate("/dashboard-analytics")}>
+                <BarChart2 size={16} style={{ marginRight: "6px" }} />
+                Analytics
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* ===== Task Table ===== */}
@@ -232,7 +244,7 @@ const BoardView = () => {
               <div
                 className="task-row"
                 key={task.id}
-                onClick={() => setSelectedTask(task)} // 👈 opens modal
+                onClick={() => setSelectedTask(task)}
               >
                 {/* Title */}
                 <span
@@ -360,7 +372,6 @@ const BoardView = () => {
           <p className="no-task">No tasks yet. Add one above!</p>
         )}
 
-        {/* Task Modal */}
         {selectedTask && (
           <TaskModal
             boardId={id}
