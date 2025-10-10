@@ -7,6 +7,7 @@ import Board from "./Pages/Boardview";
 import Boardview from "./Pages/Boardview";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardAnalytics from "./Pages/DashboardAnalytics";
+import LandingPage from "./Pages/Landingpage";
 
 
 
@@ -16,7 +17,8 @@ function App() {
     <Router>
       <Routes>
         {/* Public Routes */}
-        <Route path="/" element={<Login />} />
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/Login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
         {/* Protected Routes */}

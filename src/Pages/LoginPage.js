@@ -5,6 +5,7 @@ import { auth } from "../firebase";
 import "./Auth.css";
 import logo from "../assets/Taskimage.png";
 
+
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
