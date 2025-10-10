@@ -13,7 +13,7 @@ import {
 import { db } from "../firebase";
 import "../Pages/Boardview.css";
 import TaskModal from "../components/TaskModal";
-import { BarChart2 } from "lucide-react"; // ✅ analytics icon
+import { BarChart2 } from "lucide-react"; // ✅ alytics icon
 
 const BoardView = () => {
   const { id } = useParams(); // board ID from URL
@@ -87,7 +87,7 @@ const BoardView = () => {
         {/* ✅ Analytics Button */}
         <button
           className="analytics-btn"
-          onClick={() => navigate(`/#Analytic/${id}`)}
+          onClick={() => navigate("/dashboard-analytics")}
         >
           <BarChart2 size={18} />
           <span>Analytics</span>

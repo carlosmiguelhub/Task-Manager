@@ -165,6 +165,46 @@
     object-fit: contain;
     z-index: 2;
   }
+  .login-btn {
+    width: 100%;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .login-btn:hover {
+    background-color: #0056d2;
+  }
+  
+  .login-btn:disabled {
+    background-color: #7da6f7;
+    cursor: not-allowed;
+  }
+  
+  /* Spinner animation */
+  .spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #ffffff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
   
   /* === RESPONSIVE === */
   @media (max-width: 768px) {

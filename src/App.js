@@ -6,7 +6,7 @@ import Dashboard from "./Pages/Dashboard";
 import Board from "./Pages/Boardview";
 import Boardview from "./Pages/Boardview";
 import ProtectedRoute from "./components/ProtectedRoute";
-import DashboardAnalytics from "./Pages/DashboardAnalytic";
+import DashboardAnalytics from "./Pages/DashboardAnalytics";
 
 
 
@@ -36,16 +36,17 @@ function App() {
             </ProtectedRoute>
           }
         />
+      <Route
+  path="/board/:id"
+  element={
+    <ProtectedRoute>
+      <Boardview />
+    </ProtectedRoute>
+  }
+/>
+
         <Route
-          path="/board/:id"
-          element={
-            <ProtectedRoute>
-              <Boardview />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-  path="/dashboard-dnalytics"
+  path="/dashboard-analytics"
   element={
     <ProtectedRoute>
       <DashboardAnalytics />

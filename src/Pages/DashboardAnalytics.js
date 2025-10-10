@@ -14,7 +14,7 @@ import {
   YAxis,
   CartesianGrid,
 } from "recharts";
-import "../Pages/DashboardAnalytic.css";
+import "./DashboardAnalytics.css";
 
 const DashboardAnalytics = () => {
   const [tasks, setTasks] = useState([]);
