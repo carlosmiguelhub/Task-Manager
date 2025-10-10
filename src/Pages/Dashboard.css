@@ -1,0 +1,164 @@
+/* ===== Dashboard Wrapper ===== */
+.dashboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  min-height: 100vh;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== Header ===== */
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-header h1 {
+  font-size: 1.8rem;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-header p {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* ===== Form ===== */
+.board-form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.board-form input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+  background: white;
+}
+
+.board-form input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.25);
+}
+
+.board-form button {
+  background: linear-gradient(90deg, #6366f1, #3b82f6);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.board-form button:hover {
+  background: linear-gradient(90deg, #4f46e5, #2563eb);
+  transform: scale(1.03);
+}
+
+/* ===== Board List ===== */
+.boards-list {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* ===== Board Card ===== */
+.board-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: left;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.board-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(99, 102, 241, 0.2);
+}
+
+.board-card h3 {
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.board-card p {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.no-board {
+  text-align: center;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* ===== Responsive Design ===== */
+
+/* Tablet (≤1024px) */
+@media (max-width: 1024px) {
+  .board-form {
+    max-width: 90%;
+  }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+    padding: 1rem;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .board-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .board-form input,
+  .board-form button {
+    width: 100%;
+  }
+
+  .boards-list {
+    grid-template-columns: 1fr;
+  }
+
+  .board-card {
+    text-align: center;
+  }
+}
+
+/* Small Mobile (≤480px) */
+@media (max-width: 480px) {
+  .dashboard-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .board-card h3 {
+    font-size: 1rem;
+  }
+
+  .board-card p {
+    font-size: 0.85rem;
+  }
+}

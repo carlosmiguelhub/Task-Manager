@@ -4,11 +4,11 @@
    --accent: #38e1b0
    --text-dark: #222831
    --text-light: #666
-   --bg-light: #f9fafc
+   --bg-dark: #f9fafc
 */
 
 .about-section {
-  background: var(--bg-light);
+  background: var(--bg-dark);
   padding: 10rem 2rem;
   display: flex;
   justify-content: center;

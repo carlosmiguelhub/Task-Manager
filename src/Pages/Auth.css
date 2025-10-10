@@ -1,0 +1,219 @@
+/* === AUTH PAGE WRAPPER === */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    font-family: "Poppins", sans-serif;
+  }
+  
+  /* === COOL BLUR BACKGROUND EFFECT === */
+  .auth-wrapper::before,
+  .auth-wrapper::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.6;
+    animation: float 10s ease-in-out infinite alternate;
+  }
+  
+  .auth-wrapper::before {
+    width: 400px;
+    height: 400px;
+    background: #3b82f6;
+    top: -100px;
+    left: -100px;
+  }
+  
+  .auth-wrapper::after {
+    width: 500px;
+    height: 500px;
+    background: #9333ea;
+    bottom: -150px;
+    right: -150px;
+  }
+  
+  @keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(40px, -30px); }
+  }
+  
+  /* === AUTH CARD === */
+  .auth-card {
+    display: flex;
+    width: 850px;
+    min-height: 480px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    z-index: 10;
+    transition: transform 0.3s ease;
+  }
+  
+  .auth-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* === LEFT SIDE (FORM) === */
+  .auth-left {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .auth-left h2 {
+    font-size: 28px;
+    color: #1f2937;
+    margin-bottom: 10px;
+  }
+  
+  .subtitle {
+    color: #6b7280;
+    margin-bottom: 25px;
+  }
+  
+  .auth-left form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .auth-left form input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+  }
+  
+  .auth-left button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #6366f1, #3b82f6);
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .auth-left button:hover {
+    background: linear-gradient(90deg, #4f46e5, #2563eb);
+    transform: scale(1.02);
+  }
+  
+  .redirect-text {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  
+  .redirect-text a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .redirect-text a:hover {
+    text-decoration: underline;
+  }
+  
+  .error {
+    color: #ef4444;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  .success {
+    color: #10b981;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  /* === RIGHT SIDE (LOGO AREA) === */
+  .auth-right {
+    flex: 1;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  
+  .auth-right::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 70%);
+  }
+  
+  .auth-logo {
+    width: 70%;
+    max-width: 280px;
+    object-fit: contain;
+    z-index: 2;
+  }
+  .login-btn {
+    width: 100%;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .login-btn:hover {
+    background-color: #0056d2;
+  }
+  
+  .login-btn:disabled {
+    background-color: #7da6f7;
+    cursor: not-allowed;
+  }
+  
+  /* Spinner animation */
+  .spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #ffffff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .auth-card {
+      flex-direction: column;
+      width: 90%;
+    }
+    .auth-right {
+      display: none;
+    }
+  }
+  

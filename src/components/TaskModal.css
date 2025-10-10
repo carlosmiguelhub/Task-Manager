@@ -1,0 +1,143 @@
+/* ===== Overlay (with Blur & Fade) ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(8px); /* ✅ blurred glass effect */
+    background: rgba(0, 0, 0, 0.35); /* soft dark overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    animation: fadeIn 0.3s ease forwards;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  /* ===== Modal Card (Slide Up + Shadow) ===== */
+  .modal-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 420px;
+    padding: 28px;
+    box-shadow: 0 10px 45px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.35s ease forwards;
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  
+  @keyframes slideUp {
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  /* ===== Title ===== */
+  .modal-card h3 {
+    margin-bottom: 18px;
+    color: #1e293b;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  /* ===== Form Fields ===== */
+  .modal-card label {
+    display: block;
+    margin-top: 12px;
+    color: #475569;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  
+  .modal-card input,
+  .modal-card select,
+  .modal-card textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    background: rgba(255, 255, 255, 0.9);
+  }
+  
+  .modal-card input:focus,
+  .modal-card select:focus,
+  .modal-card textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.25);
+  }
+  
+  .modal-card textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+  
+  /* ===== Buttons ===== */
+  .modal-actions {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  
+  .modal-actions button {
+    flex: 1;
+    padding: 12px 0;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+  }
+  
+  .modal-actions .cancel {
+    background: #e2e8f0;
+    color: #475569;
+  }
+  
+  .modal-actions .cancel:hover {
+    background: #cbd5e1;
+    transform: scale(1.02);
+  }
+  
+  .modal-actions .save {
+    background: linear-gradient(90deg, #6366f1, #3b82f6);
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  }
+  
+  .modal-actions .save:hover {
+    background: linear-gradient(90deg, #4f46e5, #2563eb);
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+  }
+  
+  /* ===== Responsive ===== */
+  @media (max-width: 480px) {
+    .modal-card {
+      padding: 20px;
+      max-width: 95%;
+    }
+  
+    .modal-card h3 {
+      font-size: 1.1rem;
+    }
+  
+    .modal-actions {
+      flex-direction: column;
+    }
+  
+    .modal-actions button {
+      width: 100%;
+    }
+  }
+  
