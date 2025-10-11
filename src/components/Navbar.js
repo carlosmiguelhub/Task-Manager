@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,19 +20,29 @@ const Navbar = () => {
     <nav className={`navbar ${isScrolled ? "scrolled" : ""}`}>
       <div className="navbar-container">
         {/* Brand */}
-        <a href="#home" className="navbar-logo">
-          <span className="brand-gradient">Task</span> Master
-        </a>
+        <Link to="/" className="navbar-logo">
+          <span className="brand-accent">Task</span> Master
+        </Link>
 
         {/* Desktop Links */}
         <ul className={`nav-links ${isMenuOpen ? "active" : ""}`}>
-          <li><a href="/">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="/login" className="cta-btn">Login</a></li>
+          <li>
+            <a href="/" onClick={() => setIsMenuOpen(false)}>Home</a>
+          </li>
+          <li>
+            <a href="#about" onClick={() => setIsMenuOpen(false)}>About</a>
+          </li>
+          <li>
+            <a href="#contact" onClick={() => setIsMenuOpen(false)}>Contact</a>
+          </li>
+          <li>
+            <Link to="/login" className="cta-btn" onClick={() => setIsMenuOpen(false)}>
+              Login
+            </Link>
+          </li>
         </ul>
 
-        {/* Hamburger Menu (Mobile) */}
+        {/* Mobile Hamburger */}
         <div
           className={`menu-toggle ${isMenuOpen ? "open" : ""}`}
           onClick={toggleMenu}

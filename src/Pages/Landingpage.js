@@ -4,15 +4,16 @@ import aboutImage from '../assets/Taskimage.png';
 import './AboutPage.css';
 import './ContactPage.css';
 import Footer from '../components/Footer'; // Import the Footer component
-import Navbar from '../components/Navbar'
 import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar"; // ✅ Import your new modern Navbar
+
 
 
 
 const LandingPage = () => {
   return (
   <>
-   <Navbar />
+  <Navbar />
     <div className="main-container">
      <section className="landing-page" id="/">
       <div className="landing-container">
