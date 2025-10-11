@@ -1,87 +1,80 @@
-/* === GLOBAL RESET === */
+/* 🌈 GLOBAL RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9ff;
+
 }
 
-html,
 body {
   height: 100%;
   width: 100%;
-  overflow: hidden; /* ✅ Prevents scrollbars */
+  overflow: hidden; /* ✅ Removes scrollbars */
   background: none;
-  font-family: "Poppins", sans-serif;
 }
 
 /* === AUTH PAGE WRAPPER === */
-.auth-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  width: 100vw; /* ✅ Fills the whole screen */
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #dee5ff, #f0f7ff);
-}
 
-/* === BLUR BACKGROUND EFFECT === */
+
+/* ✨ Floating Glow Backgrounds */
 .auth-wrapper::before,
 .auth-wrapper::after {
   content: "";
   position: absolute;
   border-radius: 50%;
   filter: blur(100px);
-  opacity: 0.5;
+  opacity: 0.6;
   animation: float 10s ease-in-out infinite alternate;
 }
 
 .auth-wrapper::before {
-  width: 400px;
-  height: 400px;
+  width: 420px;
+  height: 420px;
   background: rgba(91, 110, 245, 0.6);
   top: -100px;
-  left: -100px;
+  left: -120px;
 }
 
 .auth-wrapper::after {
-  width: 450px;
-  height: 450px;
+  width: 500px;
+  height: 500px;
   background: rgba(56, 225, 176, 0.5);
   bottom: -150px;
-  right: -150px;
+  right: -120px;
 }
 
 @keyframes float {
-  0% {
-    transform: translate(0, 0);
-  }
-  100% {
-    transform: translate(40px, -30px);
-  }
+  from { transform: translate(0, 0); }
+  to { transform: translate(40px, -30px); }
 }
 
 /* === AUTH CARD === */
 .auth-card {
   display: flex;
   width: 850px;
-  min-height: 500px;
-  background: rgba(255, 255, 255, 0.88);
+  min-height: 520px;
+  background: rgba(255, 255, 255, 0.92);
   border-radius: 24px;
   backdrop-filter: blur(25px);
-  box-shadow: 0 10px 35px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  z-index: 10;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .auth-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   box-shadow: 0 14px 40px rgba(99, 102, 241, 0.2);
 }
 
-/* === LEFT SIDE (FORM) === */
+/* === LEFT SIDE (FORM AREA) === */
 .auth-left {
   flex: 1;
   padding: 50px;
@@ -93,16 +86,17 @@ body {
 .auth-left h2 {
   font-size: 30px;
   color: #1e293b;
-  margin-bottom: 10px;
   font-weight: 700;
+  margin-bottom: 10px;
 }
 
 .subtitle {
   color: #64748b;
-  margin-bottom: 28px;
   font-size: 15px;
+  margin-bottom: 28px;
 }
 
+/* === INPUT FIELDS === */
 .auth-left form input {
   width: 100%;
   padding: 14px 16px;
@@ -120,7 +114,7 @@ body {
   box-shadow: 0 0 10px rgba(99, 102, 241, 0.25);
 }
 
-/* === LOGIN / REGISTER BUTTON === */
+/* === BUTTONS (Login / Register) === */
 .login-btn,
 .auth-left button {
   width: 100%;
@@ -133,17 +127,17 @@ body {
   font-size: 16px;
   cursor: pointer;
   transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(91, 110, 245, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 18px rgba(91, 110, 245, 0.25);
 }
 
 .login-btn:hover,
 .auth-left button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(56, 225, 176, 0.35);
   background: linear-gradient(90deg, #38e1b0, #5b6ef5);
+  box-shadow: 0 10px 25px rgba(56, 225, 176, 0.3);
 }
 
 .login-btn:disabled {
@@ -162,12 +156,10 @@ body {
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
-/* === ERROR & SUCCESS === */
+/* === ERROR & SUCCESS MESSAGES === */
 .error {
   color: #ef4444;
   text-align: center;
@@ -185,7 +177,7 @@ body {
 /* === REDIRECT TEXT === */
 .redirect-text {
   text-align: center;
-  margin-top: 16px;
+  margin-top: 18px;
   font-size: 14px;
   color: #334155;
 }
@@ -194,7 +186,7 @@ body {
   color: #5b6ef5;
   text-decoration: none;
   font-weight: 500;
-  transition: 0.3s;
+  transition: color 0.3s ease;
 }
 
 .redirect-text a:hover {
@@ -217,7 +209,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 70%);
 }
 
 .auth-logo {
@@ -237,7 +229,7 @@ body {
   .auth-card {
     flex-direction: column;
     width: 90%;
-    backdrop-filter: blur(15px);
+    min-height: 520px;
   }
 
   .auth-right {
