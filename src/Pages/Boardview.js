@@ -14,6 +14,8 @@ import { db } from "../firebase";
 import "../Pages/Boardview.css";
 import TaskModal from "../components/TaskModal";
 import { BarChart2 } from "lucide-react";
+import DashNavbar from "../components/DashNavbar";
+
 
 const BoardView = () => {
   const { id } = useParams();
@@ -85,6 +87,9 @@ const BoardView = () => {
   };
 
   return (
+    <>
+        <DashNavbar />
+       
     <div className="boardview-container">
       {/* ===== Header ===== */}
       <div className="boardview-header">
@@ -381,6 +386,7 @@ const BoardView = () => {
         )}
       </div>
     </div>
+    </>
   );
 };
 

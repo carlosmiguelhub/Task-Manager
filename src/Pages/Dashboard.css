@@ -8,6 +8,7 @@
   padding: 1.5rem;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
 }
 
 /* ===== Header ===== */
@@ -80,46 +81,149 @@
 
 /* ===== Board Card ===== */
 .board-card {
-  background: white;
+  position: relative;
+  background: #ffffff;
   border-radius: 12px;
-  padding: 1.25rem;
-  text-align: left;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .board-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 20px rgba(99, 102, 241, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.board-card h3 {
-  color: #1e3a8a;
-  margin-bottom: 0.5rem;
-  font-size: 1.05rem;
+/* Header inside card */
+.board-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
-.board-card p {
-  color: #64748b;
-  font-size: 0.9rem;
+.board-card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #1f2937;
 }
 
-.no-board {
-  text-align: center;
-  color: #64748b;
-  font-size: 1rem;
+/* --- 3-dot menu --- */
+.menu-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.menu-icon {
+  width: 22px;
+  height: 22px;
+  color: #4f46e5;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-icon:hover {
+  color: #3730a3;
+  transform: scale(1.1);
+}
+
+/* Ensure always visible */
+.menu-container,
+.menu-icon {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Optional hover visibility on desktop */
+@media (min-width: 769px) {
+  .menu-icon {
+    opacity: 0.6;
+  }
+
+  .board-card:hover .menu-icon {
+    opacity: 1;
+  }
+}
+
+.menu-dropdown {
+  position: absolute;
+  right: 0;
+  top: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  padding: 5px 0;
+  z-index: 10;
+  animation: fadeIn 0.15s ease;
+}
+
+.menu-dropdown p {
+  margin: 0;
+  padding: 8px 15px;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.menu-dropdown p:hover {
+  background: #f3f4f6;
+}
+
+/* --- Edit form inside card --- */
+.edit-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-form input {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.edit-form button {
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-form button:hover {
+  background: #4f46e5;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ===== Responsive Design ===== */
-
-/* Tablet (≤1024px) */
 @media (max-width: 1024px) {
   .board-form {
     max-width: 90%;
   }
 }
 
-/* Mobile (≤768px) */
 @media (max-width: 768px) {
   .dashboard-wrapper {
     padding: 1rem;
@@ -148,7 +252,6 @@
   }
 }
 
-/* Small Mobile (≤480px) */
 @media (max-width: 480px) {
   .dashboard-header h1 {
     font-size: 1.3rem;
@@ -161,4 +264,77 @@
   .board-card p {
     font-size: 0.85rem;
   }
+}
+
+/* --- Add Board tooltip --- */
+.addboard-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.addboard-tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.addboard-btn {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.addboard-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+/* Tooltip box */
+.addboard-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 110%;
+  transform: translateY(-50%);
+  background: #1f2937;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  width: 250px;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.addboard-tooltip::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent #1f2937 transparent transparent;
+}
+
+/* Show tooltip when hovering the button */
+.addboard-tooltip-container:hover .addboard-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(3px);
+  pointer-events: auto;
+}
+
+/* --- No board text --- */
+.no-board {
+  text-align: center;
+  color: #64748b;
+  font-size: 1rem;
+  margin-top: 1rem;
 }

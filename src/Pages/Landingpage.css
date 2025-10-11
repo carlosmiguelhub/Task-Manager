@@ -1,39 +1,53 @@
-/* Color Palette:
-   --white: #ffffff
-   --primary: #5b6ef5 (soft violet-blue)
-   --accent: #38e1b0 (mint green)
-   --text-dark: #222831
-   --text-light: #666
-   --bg-gradient: linear-gradient(135deg, #f5f7fa, #e8f0ff)
-*/
+/* ===== Color Palette ===== */
+:root {
+  --white: #ffffff;
+  --primary: #5b6ef5; /* soft violet-blue */
+  --accent: #38e1b0;  /* mint green */
+  --text-dark: #222831;
+  --text-light: #666;
+  --bg-gradient: linear-gradient(135deg, #f5f7fa, #e8f0ff);
+}
 
+/* ===== Base Reset ===== */
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 .main-container {
-    overflow-x: hidden;
+  overflow-x: hidden;
+ 
 }
 
+/* ===== Hero Section ===== */
+/* ===== Hero Section ===== */
 .landing-page {
   background: var(--bg-gradient);
   color: var(--text-dark);
-  padding: 9rem 2rem;
+  min-height: calc(100vh - 64px); /* ✅ fills full visible area below navbar */
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 90vh;
+  padding: 4 2rem;
+  box-sizing: border-box;
+  position: relative;
+  scroll-snap-align: start; /* optional for smooth section scrolling */
 }
 
+
+/* ===== Layout ===== */
 .landing-container {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: flex-start; /* align text properly */
+  justify-content: center;
   max-width: 1200px;
   gap: 3rem;
   flex-wrap: wrap;
 }
 
+/* ===== Text Side ===== */
 .text-section {
   flex: 1;
   min-width: 320px;
@@ -51,15 +65,19 @@
   color: var(--primary);
 }
 
+/* ===== Subtext aligned properly ===== */
 .subtext {
   font-size: 1.1rem;
-  color: var(--text-light);
-  margin-bottom: 2rem;
+  color: #222831;
+  margin-bottom: 2.5rem;
   max-width: 500px;
+  line-height: 1.6;
+  text-align: left;
 }
 
+/* ===== Modern Get Started Button ===== */
 .get-started-btn {
-  background: var(--primary);
+  background: linear-gradient(90deg, #6a82fb, #00c6ff); /* ✅ modern light gradient */
   color: var(--white);
   border: none;
   border-radius: 50px;
@@ -67,21 +85,23 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(91, 110, 245, 0.3);
+  box-shadow: 0 8px 20px rgba(106, 130, 251, 0.25);
   transition: all 0.3s ease;
 }
 
 .get-started-btn:hover {
-  background: var(--accent);
+  background: linear-gradient(90deg, #5b6ef5, #38e1b0);
   box-shadow: 0 10px 25px rgba(56, 225, 176, 0.3);
   transform: translateY(-3px);
 }
 
+/* ===== Image Side ===== */
 .image-section {
   flex: 1;
   min-width: 320px;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .task-image {
@@ -97,23 +117,32 @@
   box-shadow: 0 12px 35px rgba(91, 110, 245, 0.25);
 }
 
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
   .landing-container {
     flex-direction: column-reverse;
     text-align: center;
+    align-items: center;
+    justify-content: center;
   }
 
   .headline {
-    font-size: 2.2rem;
+    font-size: 2.3rem;
   }
 
   .subtext {
     font-size: 1rem;
+    text-align: center;
+    margin: 0 auto 2rem;
   }
 
   .get-started-btn {
     width: 100%;
     max-width: 250px;
   }
+
+  .landing-page {
+    height: calc(100vh - 56px); /* slightly shorter for smaller screens */
+    padding: 1rem;
+  }
 }
-  

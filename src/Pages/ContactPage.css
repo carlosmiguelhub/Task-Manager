@@ -1,8 +1,8 @@
-/* ContactSection.css (Compact Modern Version) */
+/* ===== ContactSection.css (Modern & Fixed) ===== */
 
 .contact-section {
   background: linear-gradient(135deg, #f8faff 0%, #eefbf6 100%);
-  padding: 6rem 2rem; /* Consistent padding */
+  padding: 8rem 4rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,8 +12,8 @@
   display: flex;
   justify-content: space-between;
   align-items: stretch;
-  gap: 2rem; /* Reduced gap */
-  max-width: 1200px; /* Consistent max-width */
+  gap: 5rem;
+  max-width: 1200px;
   width: 100%;
   flex-wrap: wrap;
 }
@@ -21,7 +21,7 @@
 /* LEFT: Map Card */
 .map-card {
   flex: 1;
-  min-width: 320px; /* Responsive min-width */
+  min-width: 320px;
   background: #fff;
   border-radius: 1.2rem;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
@@ -36,8 +36,8 @@
 
 .map-card iframe {
   width: 100%;
-  height: 100%; /* Make iframe responsive */
-  min-height: 400px; /* Ensure a minimum height */
+  height: 100%;
+  min-height: 400px;
   border: none;
   border-radius: 1.2rem;
 }
@@ -48,7 +48,7 @@
   min-width: 320px;
   background: #ffffff;
   border-radius: 1.2rem;
-  padding: 2.5rem; 
+  padding: 2.5rem;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s ease;
 }
@@ -124,20 +124,91 @@ textarea:focus {
   box-shadow: 0 10px 25px rgba(56, 225, 176, 0.3);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
+/* ===== Responsive Fix (Mobile & Tablet) ===== */
+@media (max-width: 760px) {
   .contact-container {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch; /* ✅ full width on mobile */
+    gap: 2.5rem;
   }
 
   .map-card,
   .contact-form {
-    width: 100%;
-    max-width: 600px;
+    width: 100%; /* ✅ stretch full width */
+    max-width: none;
+  }
+
+  .map-card iframe {
+    min-height: 300px; /* smaller height for phones */
+  }
+
+  .contact-form {
+    padding: 2rem 1.5rem;
   }
 
   .contact-form h2 {
     text-align: center;
   }
+
+  .contact-desc {
+    text-align: center;
+  }
 }
+/* === Ensure full width and remove side gaps on mobile === */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.main-container {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.contact-section {
+  background: linear-gradient(135deg, #f8faff 0%, #eefbf6 100%);
+  padding: 8rem 0; /* remove side padding */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1.5rem; /* controlled inner spacing */
+}
+
+/* Responsive fix */
+@media (max-width: 900px) {
+  .contact-section {
+    padding: 5rem 0;
+  }
+
+  .contact-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+    padding: 0 1rem; /* even tighter on mobile */
+  }
+
+  .map-card,
+  .contact-form {
+    width: 100%;
+    border-radius: 0; /* optional: cleaner full-width look */
+  }
+
+  .map-card iframe {
+    min-height: 300px;
+  }
+}
+
